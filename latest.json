@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "release_date": "2026-06-08",
-  "download_url": "",
+  "download_url": "https://github.com/ilohlove/SignalBot/releases/download/v1.0.0/BV-signalbot.exe",
   "changelog": [
     "Initial SignalBot project release",
     "Added Binance BTC/USDT pin bar scanner with virtual pending order lifecycle tracking",
