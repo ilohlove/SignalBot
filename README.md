@@ -1,23 +1,24 @@
-# Template Smoke Test
+# SignalBot
 
-Desktop smoke-test app created from the Python desktop template. It verifies that the generated project can open a CustomTkinter GUI, read version metadata, write logs, expose update metadata, and stay ready for the documented release workflow.
-
-## App Metadata
-
-- Project name: Template Smoke Test
-- Project slug: Template-Smoke-Test
-- App name: BV-Template-Smoke-Test
-- Exe name: BV-Template-Smoke-Test.exe
-- latest.json URL: https://raw.githubusercontent.com/ilohlove/BV-Template-Smoke-Test/main/latest.json
+SignalBot is a CustomTkinter desktop app that scans Binance market data for BTC/USDT pin bar setups and sends Telegram alerts when a virtual pending order is created, activated, closed, expired, or cancelled by weekend rules.
 
 ## Features
 
-- Opens a simple CustomTkinter GUI.
-- Displays app name and current version from `version.json`.
-- Provides a Check Update button using the remote raw `latest.json` URL from `version.json`.
-- Automatically checks for updates after the GUI opens.
-- Shows the new version and a short changelog summary before asking the user to update.
-- Shows short log messages in the UI and writes through the template logger.
+- Timeframe selector with fixed choices: `15m`, `30m`, `1h`, `4h`, `1d`.
+- Telegram Bot Token and Chat ID inputs.
+- Symbol input with `BTC/USDT` as the default.
+- Start and Stop controls for the scanner loop.
+- On-screen log for scanner, Telegram, and update-check status.
+- Manual and automatic update checks using the remote raw `latest.json` URL from `version.json`.
+
+## Trading Logic
+
+- Fetches OHLCV candles from Binance through CCXT.
+- Detects bullish and bearish pin bars using a wick-to-body ratio.
+- Creates virtual pending orders with entry, stop loss, and RR 2:1 target.
+- Cancels pending orders after 24 hours.
+- Moves stop loss to entry after the RR 2:1 target is reached, then trails by 5%.
+- Cancels pending orders and closes active orders on weekends.
 
 ## Run From Source
 
@@ -25,7 +26,17 @@ Desktop smoke-test app created from the Python desktop template. It verifies tha
 python -m app.main
 ```
 
+## Metadata
+
+- Project name: `SignalBot`
+- Project slug: `signalbot`
+- App name: `BV-signalbot`
+- Version: `1.0.0`
+- Release date: `2026-06-07`
+
 ## Build
+
+Do not build unless explicitly preparing a release.
 
 First release builds the app and updater:
 
@@ -48,8 +59,6 @@ When ready, ask Codex:
 ```text
 Hoan thanh phien ban moi
 ```
-
-Codex will review changes, bump metadata, build, self-test, scan for secrets, commit, push, create the tag and GitHub Release, upload the executable, update `latest.json`, and verify the raw `latest.json` URL.
 
 ## Security
 

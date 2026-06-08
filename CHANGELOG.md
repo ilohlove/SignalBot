@@ -1,22 +1,10 @@
 # Changelog
 
-## v1.0.3 - 2026-06-07
+## v1.0.0 - 2026-06-08
 
-- Added automatic update checks shortly after the GUI opens.
-- Added update confirmation with version and short changelog summary.
-- Added app executable download and updater launch flow after user confirmation.
-
-## v1.0.2 - 2026-06-07
-
-- Fixed update checks to read the remote raw `latest.json` URL from `version.json`.
-- Added clearer update status handling for current, available, invalid, and failed checks.
-- Updated template release rules to prevent bundled `latest.json` from being used as the update source.
-
-## v1.0.1 - 2026-06-07
-
-- Ran the template update-release workflow for smoke testing.
-
-## v1.0.0 - 2026-06-07
-
-- Created Template Smoke Test from the desktop template.
-- Added simple GUI metadata display and update-check action.
+- Created SignalBot from the desktop app template.
+- Added Binance BTC/USDT pin bar scanner with configurable symbol and timeframe.
+- Added virtual pending order lifecycle tracking with entry, stop loss, RR 2:1 target, expiry, trailing, and weekend rules.
+- Added Telegram alerts for signals and order lifecycle events.
+- Added user-friendly GUI with runtime status cards, Telegram test action, saved settings, theme selector, and timestamped logs.
+- Kept automatic update checks and updater handoff wired to the remote `latest.json`.

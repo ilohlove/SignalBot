@@ -1,9 +1,11 @@
 {
-  "version": "1.0.3",
-  "release_date": "2026-06-07",
-  "download_url": "https://github.com/ilohlove/BV-Template-Smoke-Test/releases/download/v1.0.3/BV-Template-Smoke-Test.exe",
+  "version": "1.0.0",
+  "release_date": "2026-06-08",
+  "download_url": "",
   "changelog": [
-    "Added automatic update checks, update confirmation, and app download handoff to the updater."
+    "Initial SignalBot project release",
+    "Added Binance BTC/USDT pin bar scanner with virtual pending order lifecycle tracking",
+    "Added Telegram alerts, user-friendly bot settings, runtime status cards, saved settings, and update flow"
   ],
   "force_update": false
 }
